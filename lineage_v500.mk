@@ -26,6 +26,9 @@ PRODUCT_COMPRESSED_APEX := false
 PRODUCT_DEXPREOPT_SPEED_APPS += LineageSetupWizard Settings
 PRODUCT_PACKAGES += init_first_stage
 PRODUCT_VENDOR_PROPERTIES += ro.config.low_ram=true
+PRODUCT_SYSTEM_PROPERTIES += ro.minui.pixel_format=BGRX_8888
+PRODUCT_SYSTEM_PROPERTIES += ro.enable_boot_charger_mode=true
+PRODUCT_SYSTEM_PROPERTIES += ro.product.charger.unplugged_shutdown_time=90000
 
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@4.0-service.minigbm_msm \
@@ -55,6 +58,12 @@ PRODUCT_PACKAGES += \
     audio.primary.default \
     audio.r_submix.default
 
+ifeq ($(TARGET_PRODUCT),lineage_v500_product)
+v500_fstab := device/lge/v500/fstab.v500.product
+else
+v500_fstab := device/lge/v500/fstab.v500
+endif
+
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/audio_policy_configuration_generic.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml \
@@ -62,9 +71,10 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/surround_sound_configuration_5_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/surround_sound_configuration_5_0.xml \
-    device/lge/v500/fstab.v500:$(TARGET_COPY_OUT_RAMDISK)/fstab.v500 \
-    device/lge/v500/fstab.v500:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.v500 \
+    $(v500_fstab):$(TARGET_COPY_OUT_RAMDISK)/fstab.v500 \
+    $(v500_fstab):$(TARGET_COPY_OUT_VENDOR)/etc/fstab.v500 \
     device/lge/v500/init.v500.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.v500.rc \
+    device/lge/v500/init.v500.charger.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.v500.charger.rc \
     vendor/lge/v500/sysconfig/v500-setupwizard.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/v500-setupwizard.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \

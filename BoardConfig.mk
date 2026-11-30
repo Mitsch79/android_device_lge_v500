@@ -4,15 +4,34 @@ TARGET_CPU_VARIANT := cortex-a9
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_BOARD_PLATFORM := v500
+TARGET_INIT_VENDOR_LIB := libinit_v500
 TARGET_NO_BOOTLOADER := true
-TARGET_NO_KERNEL := true
 TARGET_NO_RECOVERY := true
 
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+ifeq ($(TARGET_PRODUCT),lineage_v500_product)
+TARGET_KERNEL_SOURCE := kernel/lge/v500
+TARGET_KERNEL_CONFIG := v500_defconfig
+TARGET_KERNEL_NO_GCC := true
+TARGET_KERNEL_CLANG_VERSION := r487747c
+BOARD_KERNEL_IMAGE_NAME := zImage-dtb
+BOARD_KERNEL_BASE := 0x80200000
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_MKBOOTIMG_ARGS := --header_version 0 --kernel_offset 0x00008000 --ramdisk_offset 0x02000000
+BOARD_BOOTIMAGE_PARTITION_SIZE := 25165824
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2248146944
+TARGET_COPY_OUT_VENDOR := system/vendor
+BOARD_KERNEL_CMDLINE := androidboot.hardware=v500 androidboot.v500_gpu=1 clk_ignore_unused vmalloc=400M
+BOARD_KERNEL_CMDLINE += console=null androidboot.console=ttynull
+BOARD_KERNEL_CMDLINE += qcom_rpm_regulator.v500_sleep_shadow=1 v500.secondary_collapse=0xe v500.legacy_mpm=arm
+BOARD_KERNEL_CMDLINE += qcom_rpm.v500_write_witness=1 qcom_rpm.v500_noirq=1 qcom_rpm.v500_hsfs=1
+else
+TARGET_NO_KERNEL := true
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2147483648
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_PARTITION_SIZE := 402653184
 TARGET_COPY_OUT_VENDOR := vendor
+endif
 BOARD_VNDK_VERSION := current
 ifneq ($(wildcard device/lge/v500/mesa23.mk),)
 include device/lge/v500/mesa23.mk
