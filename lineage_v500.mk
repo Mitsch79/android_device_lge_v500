@@ -28,7 +28,7 @@ PRODUCT_PACKAGES += init_first_stage
 PRODUCT_VENDOR_PROPERTIES += ro.config.low_ram=true
 PRODUCT_SYSTEM_PROPERTIES += ro.minui.pixel_format=BGRX_8888
 PRODUCT_SYSTEM_PROPERTIES += ro.enable_boot_charger_mode=true
-PRODUCT_SYSTEM_PROPERTIES += ro.product.charger.unplugged_shutdown_time=90000
+PRODUCT_SYSTEM_PROPERTIES += ro.product.charger.unplugged_shutdown_time=15000
 
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@4.0-service.minigbm_msm \
