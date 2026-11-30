@@ -1,7 +1,4 @@
 type sysfs_v500_charger_active, fs_type, sysfs_type;
 
-# The system init action releases the kernel's charger-only profile.
-allow init sysfs_v500_charger_active:file { open write };
-
 # Minui reads bl_power to confirm that the charger display is off.
 allow charger_vendor sysfs_leds:file { getattr open read };

@@ -1,5 +1,7 @@
 /dev/block/loop0    u:object_r:system_block_device:s0
 /dev/block/loop1    u:object_r:system_block_device:s0
 /dev/block/loop2    u:object_r:userdata_block_device:s0
+/dev/dri/card[01]         -c u:object_r:graphics_device:s0
+/dev/dri/renderD12[89]    -c u:object_r:gpu_device:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software    u:object_r:hal_gatekeeper_default_exec:s0
 /vendor/bin/hw/android\.hardware\.vibrator-service\.v500 u:object_r:hal_vibrator_default_exec:s0

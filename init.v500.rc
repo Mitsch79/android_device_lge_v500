@@ -34,3 +34,21 @@ on post-fs-data
 
 on shutdown
     write /sys/class/backlight/panel-backlight/bl_power 4
+
+on charger
+    wait /sys/devices/system/cpu/cpufreq/policy0/scaling_governor 5
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor powersave
+    write /sys/devices/system/cpu/cpu3/online 0
+    write /sys/devices/system/cpu/cpu2/online 0
+    write /sys/devices/system/cpu/cpu1/online 0
+
+# Platform init stops the charger class before triggering late-init.
+on property:sys.boot_from_charger_mode=1 && property:ro.bootmode=charger
+    write /sys/kernel/v500_charger_active 0
+    write /sys/bus/platform/devices/12500000.usb/power/control on
+    write /sys/bus/platform/devices/ci_hdrc.0/power/control on
+    write /sys/bus/i2c/drivers/atmel_mxt_ts/bind 1-004b
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor ondemand
+    write /sys/devices/system/cpu/cpu1/online 1
+    write /sys/devices/system/cpu/cpu2/online 1
+    write /sys/devices/system/cpu/cpu3/online 1
