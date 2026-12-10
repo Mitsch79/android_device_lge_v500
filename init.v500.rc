@@ -29,6 +29,11 @@ on late-fs
     mount_all /vendor/etc/fstab.v500 --late
 
 on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    wait /sys/devices/platform/soc/28400000.remoteproc/dsp/state 5
+    write /sys/devices/platform/soc/28400000.remoteproc/dsp/state start
     chown system system /sys/class/backlight/panel-backlight/brightness
     setprop sys.usb.config adb
 

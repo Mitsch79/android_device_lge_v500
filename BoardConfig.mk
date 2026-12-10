@@ -10,6 +10,9 @@ TARGET_NO_RECOVERY := true
 
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 ifeq ($(TARGET_PRODUCT),lineage_v500_product)
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+WPA_SUPPLICANT_VERSION := VER_0_8_X
+WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 TARGET_KERNEL_SOURCE := kernel/lge/v500
 TARGET_KERNEL_CONFIG := v500_defconfig
 TARGET_KERNEL_NO_GCC := true
@@ -19,7 +22,7 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += KBUILD_BUILD_VERSION=1 KBUILD_BUILD_TIMESTAMP=
 BOARD_KERNEL_IMAGE_NAME := zImage-dtb
 BOARD_KERNEL_BASE := 0x80200000
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_MKBOOTIMG_ARGS := --header_version 0 --kernel_offset 0x00008000 --ramdisk_offset 0x02000000
+BOARD_MKBOOTIMG_ARGS := --header_version 0 --kernel_offset 0x00008000 --ramdisk_offset 0x03000000
 BOARD_BOOTIMAGE_PARTITION_SIZE := 25165824
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2248146944
 TARGET_COPY_OUT_VENDOR := system/vendor
@@ -51,3 +54,8 @@ BOARD_AVB_ENABLE := false
 BOARD_SEPOLICY_DIRS += device/lge/v500/sepolicy
 BOARD_VENDOR_SEPOLICY_DIRS += vendor/lge/v500/sepolicy
 DEVICE_MANIFEST_FILE := device/lge/v500/manifest.xml
+
+ifeq ($(TARGET_PRODUCT),lineage_v500_product)
+BOARD_VENDOR_SEPOLICY_DIRS += device/lge/v500/gnss/sepolicy device/lge/v500/gss/sepolicy device/lge/v500/riva/sepolicy device/lge/v500/vidc/sepolicy
+DEVICE_MANIFEST_FILE += device/lge/v500/camera/manifest.xml
+endif

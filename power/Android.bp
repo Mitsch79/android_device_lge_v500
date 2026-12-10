@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_binary {
+    name: "android.hardware.power-service.v500",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["power-v500.rc"],
+    vintf_fragments: ["power-v500.xml"],
+    shared_libs: [
+        "android.hardware.power-V5-ndk",
+        "libbase",
+        "libbinder_ndk",
+    ],
+    srcs: ["Power.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

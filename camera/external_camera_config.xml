@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExternalCamera>
+    <Provider>
+        <ignore/>
+    </Provider>
+    <Device>
+        <MaxJpegBufferSize bytes="6291456"/>
+        <NumVideoBuffers count="4"/>
+        <NumStillBuffers count="2"/>
+        <FpsList>
+            <Limit width="2608" height="1952" fpsBound="31.0"/>
+        </FpsList>
+        <MinimumStreamSize width="640" height="480"/>
+    </Device>
+</ExternalCamera>

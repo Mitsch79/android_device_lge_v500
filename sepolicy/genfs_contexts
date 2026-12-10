@@ -26,3 +26,6 @@ genfscon sysfs /devices/platform/soc/500000.qcom,ssbi/500000.qcom,ssbi:pmic@0/50
 genfscon sysfs /devices/platform/soc/500000.qcom,ssbi/500000.qcom,ssbi:pmic@0/500000.qcom,ssbi:pmic@0:rtc@11d/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/500000.qcom,ssbi/500000.qcom,ssbi:pmic@0/500000.qcom,ssbi:pmic@0:rtc@11d/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/500000.qcom,ssbi/500000.qcom,ssbi:pmic@0/500000.qcom,ssbi:pmic@0:usb-vbus/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/16200000.gsbi/16280000.i2c/i2c-1/1-004b/power/wakeup u:object_r:sysfs_v500_knock_on:s0
+genfscon sysfs /devices/platform/soc/12000000.remoteproc u:object_r:sysfs_v500_sensor_rpmsg:s0
+genfscon sysfs /devices/platform/soc/28400000.remoteproc/remoteproc u:object_r:sysfs_v500_lpass:s0

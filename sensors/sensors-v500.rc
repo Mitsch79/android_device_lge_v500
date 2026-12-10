@@ -1,0 +1,18 @@
+service vendor.sensors-v500 /vendor/bin/hw/android.hardware.sensors-service.v500
+    class hal
+    user system
+    group system
+    disabled
+    interface aidl android.hardware.sensors.ISensors/default
+
+on post-fs-data
+    mkdir /mnt/vendor/v500-sensor-persist 0750 root root
+    mkdir /data/vendor/v500-sensors 0750 system system
+    rm /data/vendor/v500-sensors/sns.reg
+    mount ext4 /dev/block/mmcblk0p25 /mnt/vendor/v500-sensor-persist ro nosuid nodev noexec noload,context=u:object_r:v500_sensor_persist_file:s0
+    copy /mnt/vendor/v500-sensor-persist/sensors/sns.reg /data/vendor/v500-sensors/sns.reg
+    chmod 0400 /data/vendor/v500-sensors/sns.reg
+    chown system system /data/vendor/v500-sensors/sns.reg
+    restorecon /data/vendor/v500-sensors/sns.reg
+    umount /mnt/vendor/v500-sensor-persist
+    enable vendor.sensors-v500

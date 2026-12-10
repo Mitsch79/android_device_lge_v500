@@ -1,0 +1,5 @@
+service vendor.gnss-v500 /vendor/bin/hw/android.hardware.gnss-service.v500
+    class hal
+    user gps
+    group gps
+    interface aidl android.hardware.gnss.IGnss/default

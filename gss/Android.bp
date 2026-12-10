@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: BSD-3-Clause
+license {
+    name: "v500_gss_rfs_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-BSD-3-Clause"],
+    license_text: [
+        "rfs/upstream/LICENSE.qrtr",
+        "rfs/upstream/LICENSE.rmtfs",
+    ],
+}
+
+cc_library_static {
+    name: "v500-gss-rfs-qmi",
+    vendor: true,
+    licenses: ["v500_gss_rfs_license"],
+    local_include_dirs: ["rfs/upstream"],
+    srcs: [
+        "rfs/upstream/logging.c",
+        "rfs/upstream/qmi.c",
+        "rfs/upstream/qmi_rmtfs.c",
+    ],
+    export_include_dirs: ["rfs/upstream"],
+    cflags: ["-Wno-sign-compare"],
+}
+
+cc_binary {
+    name: "v500-gss-rfs",
+    vendor: true,
+    licenses: ["v500_gss_rfs_license"],
+    init_rc: ["v500-gss-rfs.rc"],
+    srcs: [
+        "rfs/GssStartup.c",
+        "rfs/Platform.c",
+        "rfs/RfsService.c",
+        "rfs/ShadowStorage.c",
+        "rfs/SharedMemory.c",
+    ],
+    static_libs: ["v500-gss-rfs-qmi"],
+    shared_libs: ["liblog"],
+    cflags: ["-D_GNU_SOURCE", "-Wall", "-Wextra", "-Werror"],
+}

@@ -1,0 +1,23 @@
+type v500_sensor_rpmsg, dev_type;
+type sysfs_v500_sensor_rpmsg, fs_type, sysfs_type;
+type v500_sensor_registry_mount, file_type;
+type v500_sensor_persist_file, fs_type, contextmount_type;
+type v500_sensor_data_file, file_type, data_file_type;
+
+allow hal_sensors_default sysfs:dir r_dir_perms;
+allow hal_sensors_default sysfs:lnk_file read;
+r_dir_file(hal_sensors_default, sysfs_v500_sensor_rpmsg)
+allow hal_sensors_default sysfs_v500_sensor_rpmsg:file write;
+allow hal_sensors_default v500_sensor_rpmsg:chr_file rw_file_perms;
+allowxperm hal_sensors_default v500_sensor_rpmsg:chr_file ioctl { 0xb501 0xb502 };
+allow hal_sensors_default v500_sensor_data_file:dir search;
+allow hal_sensors_default v500_sensor_data_file:file r_file_perms;
+
+allow init v500_sensor_persist_file:filesystem { mount unmount relabelto };
+allow init v500_sensor_registry_mount:dir mounton;
+allow vendor_init mnt_vendor_file:dir create_dir_perms;
+allow vendor_init v500_sensor_registry_mount:dir create_dir_perms;
+allow vendor_init v500_sensor_persist_file:dir search;
+allow vendor_init v500_sensor_persist_file:file r_file_perms;
+allow vendor_init v500_sensor_data_file:dir create_dir_perms;
+allow vendor_init v500_sensor_data_file:file create_file_perms;

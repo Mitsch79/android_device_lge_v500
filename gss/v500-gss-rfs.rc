@@ -1,0 +1,10 @@
+service vendor.v500-gss-rfs /vendor/bin/v500-gss-rfs
+    class hal
+    user root
+    group root
+    capabilities NET_ADMIN
+    disabled
+    oneshot
+
+on property:vendor.v500.riva.ready=1 && property:sys.boot_completed=1
+    start vendor.v500-gss-rfs

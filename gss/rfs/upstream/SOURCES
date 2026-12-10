@@ -1,0 +1,10 @@
+linux-msm/qrtr v1.2 b51ffaf22707b6000ecfb894c5b750f3bb7843b2
+https://github.com/linux-msm/qrtr
+qmi.c and logging.c from lib.
+libqrtr.h and logging.h from include.
+License in LICENSE.qrtr.
+
+linux-msm/rmtfs v1.3 b30a3eb38f9af283f18dbd3c7755653efc52c094
+https://github.com/linux-msm/rmtfs
+qmi_rmtfs.c and qmi_rmtfs.h from the root.
+License in LICENSE.rmtfs.

@@ -1,0 +1,9 @@
+service vendor.v500-riva-start /vendor/bin/v500-riva-start
+    user root
+    group root
+    disabled
+    oneshot
+    timeout_period 250
+
+on property:sys.boot_completed=1
+    start vendor.v500-riva-start

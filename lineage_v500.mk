@@ -51,6 +51,13 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service.software \
     android.hardware.health-service.example
 
+ifeq ($(TARGET_PRODUCT),lineage_v500_product)
+include device/lge/v500/common-peripherals.mk
+v500_audio_policy := device/lge/v500/audio_policy_configuration.xml
+v500_audio_primary := device/lge/v500/audio/primary_audio_policy_configuration.xml
+else
+v500_audio_policy := frameworks/av/services/audiopolicy/config/audio_policy_configuration_generic.xml
+v500_audio_primary := frameworks/av/services/audiopolicy/config/primary_audio_policy_configuration.xml
 # Generic audio HAL for boot until the V500 audio hardware is integrated.
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
@@ -59,6 +66,8 @@ PRODUCT_PACKAGES += \
     audio.primary.default \
     audio.r_submix.default
 
+endif
+
 ifeq ($(TARGET_PRODUCT),lineage_v500_product)
 v500_fstab := device/lge/v500/fstab.v500.product
 else
@@ -66,8 +75,8 @@ v500_fstab := device/lge/v500/fstab.v500
 endif
 
 PRODUCT_COPY_FILES += \
-    frameworks/av/services/audiopolicy/config/audio_policy_configuration_generic.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
-    frameworks/av/services/audiopolicy/config/primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml \
+    $(v500_audio_policy):$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(v500_audio_primary):$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \

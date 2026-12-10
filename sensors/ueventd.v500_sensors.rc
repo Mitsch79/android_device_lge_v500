@@ -1,0 +1,2 @@
+/dev/rpmsg*[0-9] 0660 root system
+/sys/devices/platform/soc/12000000.remoteproc/remoteproc/remoteproc* state 0660 root system

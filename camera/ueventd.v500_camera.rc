@@ -1,0 +1,3 @@
+import /vendor/etc/ueventd.v500_sensors.rc
+
+/dev/video*[0-9] 0660 system camera

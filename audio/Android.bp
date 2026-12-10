@@ -1,0 +1,10 @@
+cc_library_shared {
+    name: "audio.primary.v500",
+    relative_install_path: "hw",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["AudioHw.c"],
+    header_libs: ["libhardware_headers"],
+    shared_libs: ["libcutils", "liblog", "libtinyalsa"],
+    cflags: ["-Wall", "-Werror", "-Wno-unused-parameter"],
+}

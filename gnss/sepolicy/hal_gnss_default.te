@@ -1,0 +1,2 @@
+# LOC discovery and QMI datagrams over the kernel QRTR socket.
+allow hal_gnss_default self:qipcrtr_socket { create getattr read write };

@@ -1,0 +1,5 @@
+# Remoteproc numbering depends on probe order across the V500 DSPs.
+genfscon sysfs /devices/platform/soc/3200800.riva-pil/remoteproc/remoteproc0/state u:object_r:sysfs_v500_riva_state:s0
+genfscon sysfs /devices/platform/soc/3200800.riva-pil/remoteproc/remoteproc1/state u:object_r:sysfs_v500_riva_state:s0
+genfscon sysfs /devices/platform/soc/3200800.riva-pil/remoteproc/remoteproc2/state u:object_r:sysfs_v500_riva_state:s0
+genfscon sysfs /devices/platform/soc/3200800.riva-pil/remoteproc/remoteproc3/state u:object_r:sysfs_v500_riva_state:s0

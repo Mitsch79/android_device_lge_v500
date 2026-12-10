@@ -1,0 +1,7 @@
+on post-fs-data
+    chown system system /sys/bus/i2c/devices/1-004b/power/wakeup
+
+service vendor.power-v500 /vendor/bin/hw/android.hardware.power-service.v500
+    class hal
+    user system
+    group system

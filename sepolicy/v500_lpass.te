@@ -1,0 +1,3 @@
+type sysfs_v500_lpass, fs_type, sysfs_type;
+allow vendor_init sysfs_v500_lpass:dir search;
+allow vendor_init sysfs_v500_lpass:file { getattr open write };

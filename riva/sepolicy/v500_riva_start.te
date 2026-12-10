@@ -1,0 +1,15 @@
+type v500_riva_start, domain;
+type v500_riva_start_exec, exec_type, vendor_file_type, file_type;
+type sysfs_v500_riva_state, fs_type, sysfs_type;
+vendor_restricted_prop(vendor_v500_riva_ready_prop)
+
+init_daemon_domain(v500_riva_start)
+
+allow v500_riva_start sysfs:dir r_dir_perms;
+allow v500_riva_start sysfs:lnk_file read;
+allow v500_riva_start sysfs_net:dir { getattr search };
+allow v500_riva_start sysfs_net:lnk_file read;
+allow v500_riva_start sysfs_v500_riva_state:file { getattr open read write };
+
+set_prop(v500_riva_start, vendor_v500_riva_ready_prop)
+userdebug_or_eng(`get_prop(shell, vendor_v500_riva_ready_prop)')

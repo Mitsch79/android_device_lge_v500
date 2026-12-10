@@ -1,0 +1,1 @@
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2@1\.2-service-v4l2-32 u:object_r:mediacodec_exec:s0

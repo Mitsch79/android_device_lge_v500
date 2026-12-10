@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_binary {
+    name: "android.hardware.gnss-service.v500",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["gnss-v500.rc"],
+    vintf_fragments: ["gnss-v500.xml"],
+    cpp_std: "c++20",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: ["android.hardware.gnss-V3-ndk", "libbase", "libbinder_ndk"],
+    srcs: ["Gnss.cpp", "LocProtocol.cpp"],
+}
