@@ -12,14 +12,14 @@ PRODUCT_PACKAGES += \
 # WCN3660 predates Android's LE vendor capability command.
 PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.core.le.vendor_capabilities.enabled=false \
-    bluetooth.profile.a2dp.source.enabled=true \
-    bluetooth.profile.avrcp.target.enabled=true \
+    bluetooth.profile.a2dp.source.enabled=false \
+    bluetooth.profile.avrcp.target.enabled=false \
     bluetooth.profile.gatt.enabled=true \
-    bluetooth.profile.hfp.ag.enabled=true \
-    bluetooth.profile.hid.host.enabled=true \
-    bluetooth.profile.opp.enabled=true \
-    bluetooth.profile.pan.nap.enabled=true \
-    bluetooth.profile.pan.panu.enabled=true
+    bluetooth.profile.hfp.ag.enabled=false \
+    bluetooth.profile.hid.host.enabled=false \
+    bluetooth.profile.opp.enabled=false \
+    bluetooth.profile.pan.nap.enabled=false \
+    bluetooth.profile.pan.panu.enabled=false
 
 # Primary audio service and the software Bluetooth transport.
 PRODUCT_PACKAGES += \

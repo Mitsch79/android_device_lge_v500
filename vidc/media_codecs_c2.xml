@@ -7,7 +7,7 @@
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" range="1-244800" />
             <Limit name="bitrate" range="1-20000000" />
-            <Limit name="concurrent-instances" max="4" />
+            <Limit name="concurrent-instances" max="1" />
         </MediaCodec>
     </Encoders>
     <Decoders>
@@ -17,7 +17,7 @@
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" range="1-244800" />
             <Limit name="bitrate" range="1-20000000" />
-            <Limit name="concurrent-instances" max="4" />
+            <Limit name="concurrent-instances" max="1" />
         </MediaCodec>
     </Decoders>
 </MediaCodecs>
