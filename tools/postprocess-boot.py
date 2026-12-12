@@ -14,10 +14,10 @@ def postprocess_boot_image(image: Path) -> None:
     # Beispiel für ein zweites Python-Skript im selben tools-Verzeichnis.
     # Lege mein_skript.py dort ab und aktiviere diese vier Zeilen.
     #
-    # import subprocess
-    # import sys
-    # script = Path(__file__).with_name("mein_skript.py")
-    # subprocess.run([sys.executable, str(script), str(image)], check=True)
+    import subprocess
+    import sys
+    script = Path(__file__).with_name("bump3.py")
+    subprocess.run([sys.executable, str(script), str(image), str(image)], check=True)
     #
     # __file__ bestimmt den Pfad unabhängig vom Arbeitsverzeichnis des Builds.
     # sys.executable verwendet denselben Python-Interpreter wie der Hook.
