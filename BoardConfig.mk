@@ -23,7 +23,14 @@ BOARD_KERNEL_IMAGE_NAME := zImage-dtb
 BOARD_KERNEL_BASE := 0x80200000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --header_version 0 --kernel_offset 0x00008000 --ramdisk_offset 0x04000000
+# Für lineage_v500_product übernimmt mkbootimg.mk das Packen und ruft danach
+# tools/postprocess-boot.py auf. Die Größenprüfung gilt für das bearbeitete
+# Abbild einschließlich aller Ergänzungen. Die Bootpartition fasst 24 MiB.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 25165824
+BOARD_CUSTOM_BOOTIMG_MK := device/lge/v500/mkbootimg.mk
+# Das Target-Files-Paket soll die fertige boot.img übernehmen. Beim erneuten
+# Packen aus Kernel und Ramdisk gingen Änderungen des Python-Hooks verloren.
+BOARD_COPY_BOOT_IMAGE_TO_TARGET_FILES := true
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2248146944
 TARGET_COPY_OUT_VENDOR := system/vendor
 BOARD_KERNEL_CMDLINE := androidboot.hardware=v500 androidboot.v500_gpu=1 clk_ignore_unused vmalloc=400M
