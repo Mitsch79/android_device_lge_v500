@@ -37,6 +37,11 @@ BOARD_KERNEL_CMDLINE := androidboot.hardware=v500 androidboot.v500_gpu=1 clk_ign
 BOARD_KERNEL_CMDLINE += console=null androidboot.console=ttynull
 BOARD_KERNEL_CMDLINE += qcom_rpm_regulator.v500_sleep_shadow=1 v500.secondary_collapse=0xe v500.legacy_mpm=arm
 BOARD_KERNEL_CMDLINE += qcom_rpm.v500_write_witness=1 qcom_rpm.v500_noirq=1 qcom_rpm.v500_hsfs=1
+# During bring-up, collect AVCs while testing the complete hardware stack.
+# Remove this override for the final enforcing validation on all four tablets.
+ifneq ($(filter eng userdebug,$(TARGET_BUILD_VARIANT)),)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 else
 TARGET_NO_KERNEL := true
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2147483648
@@ -59,6 +64,11 @@ BOARD_RAMDISK_USE_LZ4 := false
 BOARD_AVB_ENABLE := false
 
 BOARD_SEPOLICY_DIRS += device/lge/v500/sepolicy
+ifeq ($(TARGET_PRODUCT),lineage_v500_product)
+BOARD_VENDOR_SEPOLICY_DIRS += device/lge/v500/sepolicy-emmc
+else
+BOARD_VENDOR_SEPOLICY_DIRS += device/lge/v500/sepolicy-loop
+endif
 BOARD_VENDOR_SEPOLICY_DIRS += vendor/lge/v500/sepolicy
 DEVICE_MANIFEST_FILE := device/lge/v500/manifest.xml
 

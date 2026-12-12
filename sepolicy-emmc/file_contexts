@@ -1,0 +1,3 @@
+# Free loop devices must keep the platform loop_device type for apexd.
+/dev/block/mmcblk0p23    u:object_r:system_block_device:s0
+/dev/block/mmcblk0p36    u:object_r:userdata_block_device:s0

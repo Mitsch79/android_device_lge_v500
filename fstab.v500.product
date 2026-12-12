@@ -1,3 +1,5 @@
 # AWIFI eMMC GPT: p23 contains the system root and /system/vendor, p36 holds userdata.
-/dev/block/mmcblk0p23 /system ext4 ro,errors=remount-ro wait,first_stage_mount
+# First-stage init matches the basename against the GPT PARTNAME in the uevent.
+# Use the controller path from the V500 6.1 kernel so that the basename is system.
+/dev/block/platform/soc/soc:amba/12400000.mmc/by-name/system /system ext4 ro,errors=remount-ro wait,first_stage_mount
 /dev/block/mmcblk0p36 /data ext4 noatime,nosuid,nodev,errors=remount-ro wait,check,latemount
