@@ -1,0 +1,16 @@
+# Android init has finished the ueventd coldboot before the init trigger.
+# The helper checks both LG and Android charger modes before opening fb0.
+on init
+    start v500-bootlogo
+
+service v500-bootlogo /system_ext/bin/v500-bootlogo
+    class core
+    user graphics
+    group graphics
+    disabled
+    oneshot
+    timeout_period 56
+
+# Backstop if the file notification was missed. Never restart on animation exit.
+on property:init.svc.bootanim=running
+    stop v500-bootlogo

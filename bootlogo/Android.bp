@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0-only
+cc_binary_host {
+    name: "v500-logo-indices",
+    srcs: ["indices.c"],
+    static_libs: ["libpng", "libz"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+
+genrule {
+    name: "v500-logo-artwork",
+    tools: ["v500-logo-indices"],
+    srcs: ["android-logo.png"],
+    out: ["v500_artwork.h"],
+    cmd: "$(location v500-logo-indices) $(in) $(out)",
+}
+
+cc_binary {
+    name: "v500-bootlogo",
+    system_ext_specific: true,
+    srcs: ["v500-logo.c"],
+    generated_headers: ["v500-logo-artwork"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    init_rc: ["v500-bootlogo.rc"],
+}

@@ -1,0 +1,8 @@
+type v500_bootlogo, domain, coredomain;
+type v500_bootlogo_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(v500_bootlogo)
+get_prop(v500_bootlogo, bootloader_prop)
+allow v500_bootlogo graphics_device:dir search;
+allow v500_bootlogo graphics_device:chr_file { getattr open read write ioctl };
+allow v500_bootlogo bootanim_exec:file { read watch };

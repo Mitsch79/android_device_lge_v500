@@ -35,6 +35,8 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2248146944
 TARGET_COPY_OUT_VENDOR := system/vendor
 BOARD_KERNEL_CMDLINE := androidboot.hardware=v500 androidboot.v500_gpu=1 clk_ignore_unused vmalloc=400M
 BOARD_KERNEL_CMDLINE += console=null androidboot.console=ttynull
+# Keep the framebuffer clear of the VT cursor before Android takes over.
+BOARD_KERNEL_CMDLINE += vt.global_cursor_default=0
 BOARD_KERNEL_CMDLINE += qcom_rpm_regulator.v500_sleep_shadow=1 v500.secondary_collapse=0xe v500.legacy_mpm=arm
 BOARD_KERNEL_CMDLINE += qcom_rpm.v500_write_witness=1 qcom_rpm.v500_noirq=1 qcom_rpm.v500_hsfs=1
 # During bring-up, collect AVCs while testing the complete hardware stack.
