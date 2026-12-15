@@ -3,10 +3,8 @@
 
 #include <dirent.h>
 #include <fcntl.h>
-#include <time.h>
 #include <unistd.h>
 
-#include <algorithm>
 #include <chrono>
 #include <cstdlib>
 #include <memory>
@@ -24,6 +22,7 @@ using namespace std::chrono_literals;
 
 constexpr char kRemoteprocRoot[] = "/sys/devices/platform/soc/3200800.riva-pil/remoteproc";
 constexpr char kWlanPath[] = "/sys/class/net/wlan0";
+constexpr char kHciPath[] = "/sys/class/bluetooth/hci0";
 constexpr char kReadyProperty[] = "vendor.v500.riva.ready";
 
 std::string FindRemoteproc(const std::string& root) {
@@ -77,8 +76,8 @@ bool RequestStart(const std::string& statePath) {
     return true;
 }
 
-bool HasRivaWlan(const std::string& remoteproc, const char* wlanPath) {
-    const std::unique_ptr<char, decltype(&free)> path(realpath(wlanPath, nullptr), free);
+bool HasRivaChild(const std::string& remoteproc, const char* node) {
+    const std::unique_ptr<char, decltype(&free)> path(realpath(node, nullptr), free);
     return path && std::string_view(path.get()).starts_with(remoteproc + "/");
 }
 
@@ -95,7 +94,7 @@ bool WaitForRiva(const std::string& remoteproc, const char* wlanPath) {
             LOG(ERROR) << "Riva failed to reach running state";
             return false;
         }
-        if (HasRivaWlan(remoteproc, wlanPath)) {
+        if (HasRivaChild(remoteproc, wlanPath)) {
             return true;
         }
         std::this_thread::sleep_for(250ms);
@@ -108,16 +107,8 @@ bool WaitForRiva(const std::string& remoteproc, const char* wlanPath) {
 
 int main(int, char* argv[]) {
     android::base::InitLogging(argv);
-    timespec uptime{};
-    if (clock_gettime(CLOCK_BOOTTIME, &uptime) != 0) {
-        PLOG(ERROR) << "Read boot uptime";
-        return 1;
-    }
-
-    // A controlled V500 run succeeded after 204 seconds of uptime. The
-    // combined WLAN/Bluetooth run also observed Riva offline for 75 s after Android booted.
-    std::this_thread::sleep_for(std::max(75s, 205s - std::chrono::seconds(uptime.tv_sec)));
-
+    // Firmware is built into the kernel. Do not wait for Android services
+    // which themselves need the controller created by the WCNSS driver.
     const std::string remoteproc = FindRemoteproc(kRemoteprocRoot);
     if (remoteproc.empty() || !WaitForRiva(remoteproc, kWlanPath)) {
         LOG(ERROR) << "Riva readiness could not be confirmed";
@@ -128,5 +119,16 @@ int main(int, char* argv[]) {
         LOG(ERROR) << "Publish Riva readiness";
         return 1;
     }
+    // WLAN registration and Bluetooth probe are independent. Failure of
+    // Bluetooth must not hold back WLAN or the GNSS file service.
+    const auto deadline = std::chrono::steady_clock::now() + 12s;
+    while (!HasRivaChild(remoteproc, kHciPath)) {
+        if (std::chrono::steady_clock::now() >= deadline) {
+            LOG(ERROR) << "Riva Bluetooth controller hci0 did not register";
+            return 1;
+        }
+        std::this_thread::sleep_for(100ms);
+    }
+    LOG(INFO) << "Riva Bluetooth controller hci0 registered";
     return 0;
 }

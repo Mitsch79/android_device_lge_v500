@@ -6,5 +6,7 @@ service vendor.v500-gss-rfs /vendor/bin/v500-gss-rfs
     disabled
     oneshot
 
-on property:vendor.v500.riva.ready=1 && property:sys.boot_completed=1
+# Riva normally comes up during post-fs-data. Start the GSS file service
+# only when Android is up as well, regardless of which notification is last.
+on property:sys.boot_completed=1 && property:vendor.v500.riva.ready=1
     start vendor.v500-gss-rfs

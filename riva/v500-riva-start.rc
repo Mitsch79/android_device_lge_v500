@@ -3,7 +3,10 @@ service vendor.v500-riva-start /vendor/bin/v500-riva-start
     group root
     disabled
     oneshot
-    timeout_period 250
+    timeout_period 35
 
-on property:sys.boot_completed=1
+# Riva supplies both Wi-Fi and the Bluetooth HCI. Start it asynchronously
+# before zygote. Waiting until boot_completed would deadlock the first HCI
+# initialization against the Bluetooth stack startup deadline.
+on post-fs-data
     start vendor.v500-riva-start
