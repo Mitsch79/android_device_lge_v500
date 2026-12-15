@@ -3,3 +3,8 @@
 # Use the controller path from the V500 6.1 kernel so that the basename is system.
 /dev/block/platform/soc/soc:amba/12400000.mmc/by-name/system /system ext4 ro,errors=remount-ro wait,first_stage_mount
 /dev/block/mmcblk0p36 /data ext4 noatime,nosuid,nodev,errors=remount-ro wait,check,latemount
+# LG G Pad 8.3 uses bnr for the bootloader message, as do the V500
+# recovery and gpad83-common. Android init looks up the logical /misc
+# entry before RESTART2("recovery"). The GPT partition named misc is
+# unrelated. Keep this raw eMMC entry out of the first-stage mounts.
+/dev/block/by-name/bnr /misc emmc defaults defaults
