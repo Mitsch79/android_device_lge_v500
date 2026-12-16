@@ -15,7 +15,7 @@
 #include <log/log.h>
 #include <tinyalsa/asoundlib.h>
 
-enum { SAMPLE_RATE = 48000, PERIOD_FRAMES = 480, PERIODS = 4, PCM_DEVICE = 0 };
+enum { SAMPLE_RATE = 48000, PERIOD_FRAMES = 480, PERIODS = 4, OUT_FRAMES = 240, OUT_PERIODS = 2, PCM_DEVICE = 0 };
 
 struct v500_device {
     struct audio_hw_device hw;
@@ -85,11 +85,13 @@ static int open_pcm(struct v500_pcm *io, bool input)
     struct pcm_config config = {
         .channels = input ? 1 : 2,
         .rate = SAMPLE_RATE,
-        .period_size = PERIOD_FRAMES,
-        .period_count = PERIODS,
+        .period_size = input ? PERIOD_FRAMES : OUT_FRAMES,
+        .period_count = input ? PERIODS : OUT_PERIODS,
         .format = PCM_FORMAT_S16_LE,
-        /* Q6 may acknowledge playback periods before the next mixer write. */
-        .start_threshold = input ? 1 : PERIOD_FRAMES * PERIODS,
+        /* LG MM5. Kernel queues only complete, freshly committed periods. */
+        .start_threshold = input ? 1 : OUT_FRAMES / 4,
+        .stop_threshold = input ? 0 : 0x7fffffff,
+        .avail_min = input ? 0 : 1,
     };
     struct pcm *pcm = pcm_open(card, PCM_DEVICE, PCM_MONOTONIC | (input ? PCM_IN : PCM_OUT),
                                &config);
@@ -176,7 +178,7 @@ static const struct audio_stream common_stream = {
 };
 
 static audio_channel_mask_t out_channels(const struct audio_stream *stream) { return AUDIO_CHANNEL_OUT_STEREO; }
-static size_t out_buffer_size(const struct audio_stream *stream) { return PERIOD_FRAMES * 2 * sizeof(int16_t); }
+static size_t out_buffer_size(const struct audio_stream *stream) { return OUT_FRAMES * 2 * sizeof(int16_t); }
 static int out_standby(struct audio_stream *stream) { return pcm_standby(&((struct v500_output *)stream)->io); }
 static int out_set_parameters(struct audio_stream *stream, const char *pairs)
 {
@@ -185,7 +187,7 @@ static int out_set_parameters(struct audio_stream *stream, const char *pairs)
 
 static uint32_t out_latency(const struct audio_stream_out *stream)
 {
-    return PERIOD_FRAMES * PERIODS * 1000 / SAMPLE_RATE;
+    return OUT_FRAMES * OUT_PERIODS * 1000 / SAMPLE_RATE;
 }
 
 static ssize_t out_write(struct audio_stream_out *stream, const void *buffer, size_t bytes)
