@@ -68,6 +68,8 @@ BOARD_VENDOR_SEPOLICY_DIRS += device/lge/v500/sepolicy-loop
 endif
 BOARD_VENDOR_SEPOLICY_DIRS += vendor/lge/v500/sepolicy
 DEVICE_MANIFEST_FILE := device/lge/v500/manifest.xml
+# LOS21 starts at FCM 5. Keep the two legacy HIDL services local to V500.
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += device/lge/v500/framework_compatibility_matrix.xml
 
 ifeq ($(TARGET_PRODUCT),lineage_v500_product)
 BOARD_VENDOR_SEPOLICY_DIRS += device/lge/v500/gnss/sepolicy device/lge/v500/gss/sepolicy device/lge/v500/riva/sepolicy device/lge/v500/vidc/sepolicy
