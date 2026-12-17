@@ -52,15 +52,10 @@ BOARD_VENDORIMAGE_PARTITION_SIZE := 402653184
 TARGET_COPY_OUT_VENDOR := vendor
 endif
 BOARD_VNDK_VERSION := current
-ifneq ($(wildcard device/lge/v500/mesa23.mk),)
-include device/lge/v500/mesa23.mk
+# Mesa lives in vendor/lge/v500/mesa3d and builds with the platform.
 BOARD_MESA3D_USES_MESON_BUILD := true
 BOARD_MESA3D_GALLIUM_DRIVERS := swrast freedreno
 BOARD_MESA3D_FORCE_SOFTPIPE := true
-else
-BOARD_GPU_DRIVERS := swrast freedreno
-endif
-
 TARGET_USES_MKE2FS := true
 BOARD_RAMDISK_USE_LZ4 := false
 BOARD_AVB_ENABLE := false

@@ -38,13 +38,7 @@ PRODUCT_PACKAGES += \
     gralloc.minigbm_msm \
     hwcomposer.drm_minigbm
 
-ifneq ($(wildcard device/lge/v500/mesa23.mk),)
 PRODUCT_PACKAGES += libgallium_dri libglapi libEGL_mesa libGLESv1_CM_mesa libGLESv2_mesa
-else
-PRODUCT_SOONG_NAMESPACES += external/mesa3d
-PRODUCT_PACKAGES += libGLES_mesa
-endif
-
 # Software services for Android 14 bring-up.
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint-service \
